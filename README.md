@@ -43,7 +43,7 @@ HDR tone-mapping additionally needs an ffmpeg build that includes the `zscale` f
 Copy `video_processor.py` into your project, then:
 
 ```python
-from video_processor import process_video
+from processor import process_video
 
 meta = process_video("/data/movie.mkv")
 
@@ -61,8 +61,8 @@ meta = process_video("/data/movie.mkv", resolutions=[720, "360p"])
 Command line:
 
 ```bash
-python video_processor.py /data/movie.mkv
-python video_processor.py /data/movie.mkv -r 720p 480p --overwrite
+python processor.py /data/movie.mkv
+python processor.py /data/movie.mkv -r 720p 480p --overwrite
 ```
 
 ---
@@ -214,7 +214,7 @@ Here `index` is the stream index in the source file. Fields ffprobe can't determ
 ## Command-line reference
 
 ```
-python video_processor.py VIDEO [-r RES [RES ...]] [-o OUTPUT_DIR]
+python processor.py VIDEO [-r RES [RES ...]] [-o OUTPUT_DIR]
                           [--subtitle-format {vtt,srt}] [--crf N]
                           [--preset NAME] [--overwrite] [-v]
 ```
